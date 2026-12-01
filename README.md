@@ -116,6 +116,23 @@ Pin a short personal reminder to the Claude Code status line.
 - Persists across compactions/restarts until cleared
 - Ships an idempotent installer that wires the status line for you
 
+### [agent-inbox](./skills/agent-inbox)
+
+Coordinate concurrent AI coding sessions across harnesses (Antigravity, Claude Code, Codex, OpenCode, Cursor) via the local [`dupe-com/agent-inbox`](https://github.com/dupe-com/agent-inbox) MCP broker.
+
+**Use when:**
+
+- You want to message another active terminal session across harnesses or worktrees
+- You want to check your inbox, list live sessions, or hand off work to a peer
+- You want zero-nudge unread injection via lifecycle hooks or background `watch` wakeup
+
+**Features:**
+
+- Zero-dependency local SQLite WAL broker (Node >= 22.5 or Bun)
+- Auto-registers each session by `<harness>-<branch-or-worktree>` with dead-PID pruning
+- Direct messages, `"*"` broadcasts, one-call `wait_for_reply_seconds`, and `agent-inbox watch`
+- Lifecycle hooks for Antigravity, Claude Code, and Codex installed by `agent-inbox init`
+
 ---
 
 ## Available Plugins
@@ -143,6 +160,7 @@ npx skills add dupe-com/skills/handoff
 npx skills add dupe-com/skills/reviews
 npx skills add dupe-com/skills/rebased
 npx skills add dupe-com/skills/note
+npx skills add dupe-com/skills/agent-inbox
 ```
 
 This works with Claude Code, OpenCode, Cursor, Windsurf, Cline, Codex, AMP, Copilot, and any agent that supports the [agentskills.io](https://agentskills.io) standard.

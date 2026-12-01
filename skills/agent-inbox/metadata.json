@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "organization": "Dupe.com",
+  "author": "Ramin Bozorgzadeh",
+  "date": "December 2026",
+  "abstract": "Send, receive, and wait for messages between concurrent AI agent sessions across harnesses (Antigravity, Claude Code, Codex, OpenCode, Cursor) using the zero-dependency local agent-inbox MCP broker.",
+  "references": [
+    "https://github.com/dupe-com/agent-inbox",
+    "https://agentskills.io/specification"
+  ],
+  "compatibility": ["antigravity", "claude-code", "codex", "opencode", "cursor"],
+  "tags": ["mcp", "multi-agent", "messaging", "coordination", "cross-harness"]
+}
