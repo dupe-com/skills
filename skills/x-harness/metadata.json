@@ -1,0 +1,14 @@
+{
+  "version": "0.5.0",
+  "organization": "Dupe.com",
+  "author": "Ramin Bozorgzadeh",
+  "date": "December 2026",
+  "abstract": "Cross-harness runtime skill for coordinating concurrent AI coding sessions across Antigravity (agy), Claude Code, Codex, OpenCode, and Cursor — shared inbox, memory, unified handoffs, and lifecycle hooks via dupe-com/x-harness.",
+  "references": [
+    "https://github.com/dupe-com/x-harness",
+    "https://x-harness.dev",
+    "https://agentskills.io/specification"
+  ],
+  "compatibility": ["antigravity", "claude-code", "codex", "opencode", "cursor"],
+  "tags": ["mcp", "multi-agent", "messaging", "memory", "handoffs", "cross-harness"]
+}

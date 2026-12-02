@@ -116,22 +116,40 @@ Pin a short personal reminder to the Claude Code status line.
 - Persists across compactions/restarts until cleared
 - Ships an idempotent installer that wires the status line for you
 
-### [agent-inbox](./skills/agent-inbox)
+### [x-harness](./skills/x-harness)
 
-Coordinate concurrent AI coding sessions across harnesses (Antigravity, Claude Code, Codex, OpenCode, Cursor) via the local [`dupe-com/agent-inbox`](https://github.com/dupe-com/agent-inbox) MCP broker.
+Coordinate concurrent AI coding sessions across harnesses (Antigravity, Claude Code, Codex, OpenCode, Cursor) via the local [`dupe-com/x-harness`](https://github.com/dupe-com/x-harness) runtime (successor to `agent-inbox`).
 
 **Use when:**
 
 - You want to message another active terminal session across harnesses or worktrees
-- You want to check your inbox, list live sessions, or hand off work to a peer
-- You want zero-nudge unread injection via lifecycle hooks or background `watch` wakeup
+- You want to report builder status (`stuck`, `needs_input`, `done`), share repo-keyed memory, or hand off context across harnesses
+- You want zero-nudge unread injection, `MEMORY.md` budget enforcement, and unified once-only handoff pickup via lifecycle hooks
 
 **Features:**
 
-- Zero-dependency local SQLite WAL broker (Node >= 22.5 or Bun)
-- Auto-registers each session by `<harness>-<branch-or-worktree>` with dead-PID pruning
-- Direct messages, `"*"` broadcasts, one-call `wait_for_reply_seconds`, and `agent-inbox watch`
-- Lifecycle hooks for Antigravity, Claude Code, and Codex installed by `agent-inbox init`
+- Zero-dependency local SQLite WAL runtime (Node >= 22.5 or Bun)
+- Auto-registers each session by `<harness>-<branch-or-worktree>` with workstream/role detection and dead-PID pruning
+- Direct messages, `"*"` broadcasts, one-call `wait_for_reply_seconds`, and `x-harness watch`
+- Shared `~/.agents/memory/<repo-id>/` + unified `~/.agents/handoffs/` pickup + lifecycle hooks for Antigravity, Claude Code, and Codex
+
+### [coordinator](./skills/coordinator)
+
+Run a cross-harness workstream Coordinator session across Antigravity, Claude Code, Codex, OpenCode, and Cursor using `x-harness`.
+
+**Use when:**
+
+- Coordinating multiple parallel builder sessions in a workstream across any mix of harnesses
+- Tracking atomic structured status (`waiting`, `broken`, `in_flight`, `queued`, `done`), board logs, and instant `x-harness triage` human answers
+
+### [orchestrator](./skills/orchestrator)
+
+Run a multi-workstream Orchestrator session across harnesses using `x-harness` zero-token gate checks, rate caps, and <=40-line rollups.
+
+**Use when:**
+
+- Overseeing several workstream coordinators simultaneously with `x-harness orch check` (0 tokens when quiet)
+- Enforcing transactional lane/restart caps (`orch_record`) and surfacing concise digests (`orch_digest`)
 
 ---
 
@@ -160,7 +178,9 @@ npx skills add dupe-com/skills/handoff
 npx skills add dupe-com/skills/reviews
 npx skills add dupe-com/skills/rebased
 npx skills add dupe-com/skills/note
-npx skills add dupe-com/skills/agent-inbox
+npx skills add dupe-com/skills/x-harness
+npx skills add dupe-com/skills/coordinator
+npx skills add dupe-com/skills/orchestrator
 ```
 
 This works with Claude Code, OpenCode, Cursor, Windsurf, Cline, Codex, AMP, Copilot, and any agent that supports the [agentskills.io](https://agentskills.io) standard.
